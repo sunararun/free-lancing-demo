@@ -13,7 +13,7 @@ pipeline {
                 checkout scmGit(
                         branches: [[name: '*/main']],
                         extensions: [],
-                        userRemoteConfigs: [[url: 'https://bitbucket1584@bitbucket.org/awseb1584/test-ecs.git']]
+                        userRemoteConfigs: [[url: 'https://bitbucket1584@bitbucket.org/awseb1584/free-lancing-demo.git']]
                 )
             }
         } // <-- This is the end of the Checkout Code stage
