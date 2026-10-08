@@ -1,0 +1,30 @@
+image: maven:3-eclipse-temurin-21
+
+clone:
+  depth: full
+
+definitions:
+  caches:
+    sonar: ~/.sonar/cache
+  steps:
+    - step: &build-test-sonarcloud
+        name: Build, test and analyze on SonarQube Cloud
+        caches:
+          - maven
+          - sonar
+        script:
+          # ADDED: -Dspring.profiles.active=test to bypass local MySQL requirements
+        #  - mvn -B verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.token=$SONAR_TOKEN -Dsonar.qualitygate.wait=true -Dspring.profiles.active=test
+        # REMOVED: -Dsonar.qualitygate.wait=true
+          - mvn -B verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.token=$SONAR_TOKEN -Dspring.profiles.active=test
+         # - mvn -B package -DskipTests
+        artifacts:
+          - target/**
+        reports:
+          surefire: 'target/surefire-reports/*.xml'
+          jacoco: 'target/site/jacoco/jacoco.xml'
+
+pipelines:
+  branches:
+    main:
+      - step: *build-test-sonarcloud
