@@ -15,7 +15,7 @@ import java.util.List;
 
 @RestController
 @RequiredArgsConstructor
-@RequestMapping("/api/v1/aws/")
+@RequestMapping("/api/v1/comment")
 public class CommentRestController {
     private final PostService postService;
     private final StoreInDatabase storeInDatabase;
